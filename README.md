@@ -1,6 +1,6 @@
 # Análise de Dados do SIASUS para Apoio à Gestão Municipal de Saúde: Ijuí/RS
 
-Repositório destinado ao armazenamento de artefatos, códigos-fonte, scripts SQL, conjuntos de dados e documentação do trabalho de análise da produção ambulatorial do SUS (SIASUS/DATASUS) do município de **Ijuí/RS**.
+Repositório destianado ao armazenamento de artefatos, códigos-fonte, scripts SQL, conjuntos de dados e documentação do trabalho de análise da produção ambulatorial do SUS (SIASUS/DATASUS) do município de **Ijuí/RS**.
 
 A investigação integra o escopo da disciplina **Programação para Ciência de Dados** e busca transformar registros históricos do SIASUS em indicadores e visualizações que subsidiem o planejamento, o monitoramento e a avaliação dos serviços ambulatoriais pela Secretaria Municipal de Saúde.
 
@@ -27,7 +27,7 @@ O trabalho foi estruturado em três etapas interdependentes (banco de dados, an�
 
 | Tabela | Arquivos de origem | Descrição | Registros |
 |---|---|---|---|
-| `PARS` | `PARS2608` (`.dbc` → `.dbf` → `.csv`) | Produção ambulatorial (RS) | _4,040,363_ |
+| `PARS` | `PARS2608` (`.dbc` → `.dbf` → `.csv`) | Produção ambulatorial (RS) | 4.040.363 |
 | `CADGERRS` | `CADGERRS.dbc` / `.dbf` / `.sql` | Cadastro de estabelecimentos (CNES) | 55.950 |
 | `PROCEDIMENTO` | `TB_SIGTAW.dbc` / `.dbf`, `PROCEDIMENTO.sql` | Tabela de procedimentos (SIGTAP) | 5.736 |
 | `CBO` | `CBO.dbc` / `.dbf` / `.sql` | Classificação Brasileira de Ocupações | 2.813 |
@@ -65,12 +65,6 @@ Para executar a carga, o processamento e a análise são necessários o MySQL 8,
 
 ```bash
 pip install pandas mysql-connector-python matplotlib seaborn 
-import pandas as pd
-import numpy as np
-import matplotlib.pyplot as plt
-import seaborn as sns
-from getpass import getpass
-from mysql.connector import connect, Error
 ```
 
 > `matplotlib` e `seaborn` são destinadas à etapa de visualização. O TABWIN só é necessário para repetir a conversão `.dbc` → `.dbf`. O `LOAD DATA INFILE` exige permissão `FILE` e que o CSV esteja na pasta definida em `secure_file_priv` (`SHOW VARIABLES LIKE 'secure_file_priv';`).
