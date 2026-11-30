@@ -27,7 +27,7 @@ O trabalho foi estruturado em três etapas interdependentes (banco de dados, an�
 
 | Tabela | Arquivos de origem | Descrição | Registros |
 |---|---|---|---|
-| `PARS` | `PARS2608` (`.dbc` → `.dbf` → `.csv`) | Produção ambulatorial (RS) | _[preencher após a carga]_ |
+| `PARS` | `PARS2608` (`.dbc` → `.dbf` → `.csv`) | Produção ambulatorial (RS) | _4,040,363_ |
 | `CADGERRS` | `CADGERRS.dbc` / `.dbf` / `.sql` | Cadastro de estabelecimentos (CNES) | 55.950 |
 | `PROCEDIMENTO` | `TB_SIGTAW.dbc` / `.dbf`, `PROCEDIMENTO.sql` | Tabela de procedimentos (SIGTAP) | 5.736 |
 | `CBO` | `CBO.dbc` / `.dbf` / `.sql` | Classificação Brasileira de Ocupações | 2.813 |
