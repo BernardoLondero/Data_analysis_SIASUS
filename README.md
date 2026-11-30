@@ -69,85 +69,14 @@ pip install pandas mysql-connector-python matplotlib seaborn
 
 > `matplotlib` e `seaborn` são destinadas à etapa de visualização. O TABWIN só é necessário para repetir a conversão `.dbc` → `.dbf`. O `LOAD DATA INFILE` exige permissão `FILE` e que o CSV esteja na pasta definida em `secure_file_priv` (`SHOW VARIABLES LIKE 'secure_file_priv';`).
 
-## 3. Guia de Reprodução Passo a Passo
 
-A reprodução é realizada em etapas sequenciais: criação do banco, carga das tabelas auxiliares, carga da tabela de fatos, criação da VIEW e análise.
+## 3. Passo-a-Passo da Execução
+Apõs extrair os dados do DATASUS para o BD.
+ 
+Executar os arquivos, para gerar a view a ser analisada: `sql/gerar_dimtempo.sql` e `sql/view.sql`.
 
-### 3.1 Criar o banco de dados
+Executar os arquivos, para gerar os graficos: `scripst_pyhon/`
 
-```sql
-CREATE DATABASE IF NOT EXISTS SIASUS DEFAULT CHARACTER SET latin1;
-USE SIASUS;
-```
-
-### 3.2 Carregar as tabelas auxiliares
-
-```bash
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < PROCEDIMENTO.sql
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < MUNICIPIO.sql
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < MICRO.sql
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < RL_MUNICIPIO_MICRO.sql
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < CBO.sql
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < S_CID.sql
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < CREATE_CADGERRS.sql
-mysql -u <usuario> -p --default-character-set=latin1 SIASUS < CADGERRS.sql
-mysql -u <usuario> -p SIASUS < gerar_dimtempo.sql
-```
-
-> `CADGERRS.sql` contém apenas `INSERT`; a estrutura da tabela está em `CREATE_CADGERRS.sql`, que deve ser executado antes.
-
-### 3.3 Criar e carregar a tabela `PARS`
-
-```bash
-python ddl_PARS.py       # imprime o CREATE TABLE da PARS (executar a saída no MySQL)
-python df_check.py       # (opcional) confere linhas e colunas do CSV
-```
-
-Em seguida, importar o CSV em lote pelo cliente `mysql` na linha de comando, ajustando o caminho e o separador ao arquivo:
-
-```sql
-LOAD DATA INFILE 'C:/ProgramData/MySQL/MySQL Server 8.0/Uploads/PARS2608.csv'
-INTO TABLE pars
-CHARACTER SET latin1
-FIELDS TERMINATED BY ',' ENCLOSED BY '"'
-LINES TERMINATED BY '\r\n'
-IGNORE 1 ROWS;
-```
-
-> O `ddl_PARS.py` lê o CSV com `sep=';'`. O separador do `FIELDS TERMINATED BY` deve coincidir com o do arquivo.
-
-### 3.4 Criar a VIEW e validar a carga
-
-```bash
-mysql -u <usuario> -p SIASUS < view.sql
-```
-
-```sql
-SELECT COUNT(*) FROM PARS;
-SELECT COUNT(*) FROM pa_ijui;
-SELECT * FROM pa_ijui LIMIT 5;
-SELECT COUNT(*) AS total_meses, MIN(di) AS inicio, MAX(di) AS fim FROM DIMTEMPO;
-```
-
-### 3.5 Executar a análise exploratória
-
-```bash
-python etapa2.py
-```
-
-O script solicita usuário e senha do MySQL no terminal e lê os dados de `SIASUS.pa_ijui`. Ele realiza:
-
-1. carga da VIEW em um `DataFrame` e exploração inicial (linhas, colunas e amostra);
-2. conversão de tipos das colunas numéricas;
-3. estatísticas descritivas e distribuições de frequência (estabelecimentos e sexo);
-4. avaliação da qualidade dos dados (nulos por coluna);
-5. indicadores gerais da produção ambulatorial;
-6. análise temporal mensal;
-7. ranking de produção por estabelecimento.
-
-### 3.6 Visualização e interpretação dos resultados
-
-Os gráficos e a interpretação dos resultados são apresentados ao professor na aula, com demonstração do ambiente. Este repositório contém apenas os scripts SQL, o código Python e as tabelas de dados.
 
 ## 4. Equipe e Integrantes
 

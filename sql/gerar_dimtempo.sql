@@ -23,7 +23,7 @@ CREATE TABLE DIMTEMPO (
   MAExt VARCHAR(10)  GENERATED ALWAYS AS (CONCAT(DATE_FORMAT(di, '%b'), '-', DATE_FORMAT(di, '%Y'))) STORED,
                                                                                -- "jan-2010" (abreviado, depende de lc_time_names)
 
-  -- -------- Bimestre --------
+  -------- Bimestre --------
   bimestre TINYINT GENERATED ALWAYS AS (((MONTH(di) - 1) DIV 2) + 1) STORED,   -- 1..6
   bi_inicio DATE  GENERATED ALWAYS AS (
     DATE_ADD(MAKEDATE(YEAR(di), 1), INTERVAL (( (MONTH(di) - 1) DIV 2) * 2) MONTH)
@@ -32,7 +32,7 @@ CREATE TABLE DIMTEMPO (
   biex_t VARCHAR(20) GENERATED ALWAYS AS (CONCAT((((MONTH(di) - 1) DIV 2) + 1), 'º bimestre')) STORED,
   anobi  CHAR(7)    GENERATED ALWAYS AS (CONCAT(YEAR(di), 'B', (((MONTH(di) - 1) DIV 2) + 1))) STORED, -- ex.: 2025B3
 
-  -- -------- Trimestre --------
+  -------- Trimestre --------
   trimestre TINYINT GENERATED ALWAYS AS (QUARTER(di)) STORED,                  -- 1..4
   tri_inicio DATE  GENERATED ALWAYS AS (
     DATE_ADD(MAKEDATE(YEAR(di), 1), INTERVAL ((QUARTER(di) - 1) * 3) MONTH)
@@ -41,7 +41,7 @@ CREATE TABLE DIMTEMPO (
   triex_t VARCHAR(20) GENERATED ALWAYS AS (CONCAT(QUARTER(di), 'º trimestre')) STORED,
   anotri CHAR(7)   GENERATED ALWAYS AS (CONCAT(YEAR(di), 'T', QUARTER(di))) STORED,                    -- ex.: 2025T2
 
-  -- -------- Semestre --------
+  -------- Semestre --------
   semestre TINYINT GENERATED ALWAYS AS (((MONTH(di) - 1) DIV 6) + 1) STORED,    -- 1..2
   sem_inicio DATE GENERATED ALWAYS AS (
     DATE_ADD(MAKEDATE(YEAR(di), 1), INTERVAL (((MONTH(di) - 1) DIV 6) * 6) MONTH)

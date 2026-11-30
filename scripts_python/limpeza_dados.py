@@ -1,5 +1,5 @@
 import pandas as pd
-import numpy as np
+import numpy as np 
 import matplotlib.pyplot as plt
 import seaborn as sns
 from getpass import getpass
@@ -15,8 +15,8 @@ def usar_conexao(acao):
         with connect(
             host="192.168.56.104",               # Endereço do servidor MySQL
             port=3306,                 
-            user="sakamoto", #input("Usuário: ")        # Solicita ao usuário o nome de login
-            password="admin" #getpass("Senha: ")     # Solicita a senha de forma oculta
+            user=input("Usuário: "),        # Solicita ao usuário o nome de login
+            password=getpass("Senha: ")     # Solicita a senha de forma oculta
         ) as connection:
             print("Conexão estabelecida:", connection)
             return acao(connection)
