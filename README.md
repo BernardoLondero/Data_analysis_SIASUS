@@ -64,7 +64,13 @@ Para garantir a reprodutibilidade dos resultados:
 Para executar a carga, o processamento e a análise são necessários o MySQL 8, a linguagem Python e as bibliotecas de ciência de dados. As dependências Python podem ser instaladas via `pip`:
 
 ```bash
-pip install pandas mysql-connector-python matplotlib seaborn
+pip install pandas mysql-connector-python matplotlib seaborn 
+import pandas as pd
+import numpy as np
+import matplotlib.pyplot as plt
+import seaborn as sns
+from getpass import getpass
+from mysql.connector import connect, Error
 ```
 
 > `matplotlib` e `seaborn` são destinadas à etapa de visualização. O TABWIN só é necessário para repetir a conversão `.dbc` → `.dbf`. O `LOAD DATA INFILE` exige permissão `FILE` e que o CSV esteja na pasta definida em `secure_file_priv` (`SHOW VARIABLES LIKE 'secure_file_priv';`).
