@@ -1,0 +1,17 @@
+from limpeza_dados import *
+
+# Eixo 6: Foco em Áreas Críticas
+# Gráfico 6.1 — Oncologia: quimioterapia e radioterapia (aprovados x produzidos)
+
+mask_onco = tabela["Procedimento"].str.contains("QUIMIOTERAPIA|RADIOTERAPIA", case=False, na=False)
+df_onco = tabela[mask_onco].copy()
+df_onco["Modalidade"] = np.where(df_onco["Procedimento"].str.contains("QUIMIOTERAPIA", case=False), "Quimioterapia", "Radioterapia")
+resumo_onco = df_onco.groupby("Modalidade")[["pa_qtdpro", "pa_qtdapr"]].sum()
+
+ax = resumo_onco.plot(kind="bar", figsize=(8, 5), color=["#f28e2b", "#4e79a7"], rot=0)
+plt.title("6.1 - Oncologia: Procedimentos Produzidos vs. Aprovados")
+plt.ylabel("Quantidade")
+plt.xlabel("")
+plt.legend(["Produzidos", "Aprovados"])
+plt.tight_layout()
+plt.show()
