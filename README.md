@@ -12,7 +12,7 @@ O trabalho foi estruturado em três etapas interdependentes (banco de dados, an�
 |---|---|
 | Fonte dos dados | DATASUS / Ministério da Saúde, Sistema de Informações Ambulatoriais do SUS (SIASUS) |
 | Recorte geográfico | Estabelecimentos de Ijuí/RS (código IBGE `431020`, filtro `pa_ufmun = '431020'`) |
-| Período analisado | Agosto do ano de 2026 |
+| Período analisado | 08/2026 |
 | Tabela de fatos | `PARS` (produção ambulatorial do RS) |
 | Tabelas descritivas | `CADGERRS`, `PROCEDIMENTO`, `CBO`, `S_CID`, `MUNICIPIO`, `MICRO`, `RL_MUNICIPIO_MICRO` |
 | Dimensão temporal | `DIMTEMPO`, gerada por `gerar_dimtempo.sql` (mês, bimestre, trimestre e semestre, de 2010-01 ao mês corrente) |
